@@ -1,0 +1,184 @@
+<%
+  var totalSeconds = ((Number(exam.duration_hours) * 60 + Number(exam.duration_minutes)) * 60);
+  if (!totalSeconds) totalSeconds = Math.max(exam.questions.length * 30, 60);
+%>
+
+<section class="exam-shell">
+  <div class="exam-topbar">
+    <div>
+      <p class="eyebrow">Live exam</p>
+      <h1><%= course.coursename %> / Exam <%= exam.exam_code %></h1>
+    </div>
+    <div class="exam-timer">
+      <span>Time Left</span>
+      <strong id="time-left"><%= totalSeconds %></strong>
+    </div>
+  </div>
+
+  <div class="exam-layout">
+    <aside class="exam-instructions">
+      <h2>Instructions</h2>
+      <ul>
+        <li>Total questions: <%= exam.questions.length %></li>
+        <li>Duration: <%= exam.duration_hours %> hrs <%= exam.duration_minutes %> minutes</li>
+        <% [exam.instruction1, exam.instruction2, exam.instruction3, exam.instruction4, exam.instruction5].filter(Boolean).forEach(function(instruction){ %>
+          <li><%= instruction %></li>
+        <% }) %>
+      </ul>
+      <button id="start-exam" class="btn btn-primary btn-block">Start Exam</button>
+      <a href="/courses/<%= course._id %>" class="btn btn-outline-primary btn-block">Exit</a>
+    </aside>
+
+    <section class="exam-card" id="exam-card">
+      <div class="empty-state">
+        <h2>Ready when you are</h2>
+        <p class="muted-text">Click Start Exam to begin. Your result will be submitted and saved when you finish.</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script>
+  const examCard = document.getElementById("exam-card");
+  const startButton = document.getElementById("start-exam");
+  const timeLeft = document.getElementById("time-left");
+  const totalSeconds = Number("<%= totalSeconds %>");
+  const answers = {};
+  let questions = [];
+  let currentQuestion = 0;
+  let timerId;
+  let remaining = totalSeconds;
+
+  startButton.addEventListener("click", async () => {
+    startButton.disabled = true;
+    const response = await fetch("/exam/<%= course._id %>/<%= exam._id %>/exam/exam");
+    questions = await response.json();
+    if (!questions.length) {
+      examCard.innerHTML = '<div class="empty-state"><h2>No questions available</h2><p class="muted-text">Please contact your admin.</p></div>';
+      return;
+    }
+    startTimer();
+    renderQuestion();
+  });
+
+  function startTimer() {
+    renderTime();
+    timerId = setInterval(() => {
+      remaining -= 1;
+      renderTime();
+      if (remaining <= 0) {
+        clearInterval(timerId);
+        submitExam();
+      }
+    }, 1000);
+  }
+
+  function renderTime() {
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    timeLeft.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  function renderQuestion() {
+    const question = questions[currentQuestion];
+    const selected = answers[question._id] || "";
+    examCard.innerHTML = `
+      <div class="exam-progress">
+        <span>Question ${currentQuestion + 1} of ${questions.length}</span>
+        <div><div style="width:${((currentQuestion + 1) / questions.length) * 100}%"></div></div>
+      </div>
+      <h2>${escapeHtml(question.question)}</h2>
+      ${question.imageUrl ? `<img class="question-image" src="${escapeHtml(question.imageUrl)}" alt="Question image">` : ""}
+      <div class="exam-options">
+        ${getOptions(question).map((key) => renderOption(question, key, selected)).join("")}
+      </div>
+      <div class="exam-nav">
+        <button class="btn btn-outline-primary" ${currentQuestion === 0 ? "disabled" : ""} id="prev-question">Previous</button>
+        <button class="btn btn-primary" id="next-question">${currentQuestion === questions.length - 1 ? "Submit Exam" : "Next"}</button>
+      </div>
+    `;
+
+    document.querySelectorAll("[data-answer]").forEach((button) => {
+      button.addEventListener("click", () => {
+        answers[question._id] = button.dataset.answer;
+        renderQuestion();
+      });
+    });
+
+    document.getElementById("prev-question").addEventListener("click", () => {
+      if (currentQuestion > 0) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("next-question").addEventListener("click", () => {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion += 1;
+        renderQuestion();
+      } else {
+        submitExam();
+      }
+    });
+  }
+
+  function renderOption(question, key, selected) {
+    const labels = { optionA: "A", optionB: "B", optionC: "C" };
+    const active = selected === key ? "selected" : "";
+    return `<button class="exam-option ${active}" data-answer="${key}">
+      <span>${labels[key]}</span>
+      <strong>${escapeHtml(question[key])}</strong>
+    </button>`;
+  }
+
+  function getOptions(question) {
+    const key = `${question._id}-options`;
+    if (!question[key]) {
+      const options = ["optionA", "optionB", "optionC"];
+      question[key] = question.shuffleOptions ? options.sort(() => Math.random() - 0.5) : options;
+    }
+    return question[key];
+  }
+
+  async function submitExam() {
+    clearInterval(timerId);
+    examCard.innerHTML = '<div class="empty-state"><h2>Submitting...</h2><p class="muted-text">Saving your result securely.</p></div>';
+    const response = await fetch("/exam/<%= course._id %>/<%= exam._id %>/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ answers }),
+    });
+    const data = await response.json();
+    if (response.ok && data.redirectUrl) {
+      window.location.href = data.redirectUrl;
+    } else {
+      examCard.innerHTML = `<div class="empty-state"><h2>Submit failed</h2><p class="muted-text">${escapeHtml(data.message || "Please try again.")}</p></div>`;
+    }
+  }
+
+  function reportProctor(eventType) {
+    fetch("/exam/<%= course._id %>/<%= exam._id %>/proctor", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ eventType }),
+    }).catch(() => {});
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) reportProctor("tab-switch");
+  });
+  document.addEventListener("copy", () => reportProctor("copy"));
+  document.addEventListener("paste", () => reportProctor("paste"));
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) reportProctor("fullscreen-exit");
+  });
+
+  function escapeHtml(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+</script>

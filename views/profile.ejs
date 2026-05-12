@@ -1,0 +1,45 @@
+<section class="auth-page">
+  <div class="auth-card register-card">
+    <a class="back-link" href="/dashboard">Back to dashboard</a>
+    <p class="eyebrow"><%= User.userType %> profile</p>
+    <h1>Profile Settings</h1>
+    <p class="muted-text">Keep your account information accurate.</p>
+    <%- include('partials/message'); %>
+    <form action="/profile?_method=PUT" method="post">
+      <% if(User.userType === 'student'){ %>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" class="form-control" value="<%= User.name || '' %>">
+        </div>
+      <% } %>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" class="form-control" value="<%= User.email || '' %>">
+      </div>
+      <% if(User.userType === 'student'){ %>
+        <div class="form-grid two">
+          <div class="form-group">
+            <label for="studentClass">Class</label>
+            <select id="studentClass" name="studentClass" class="form-control">
+              <% ['JSS1', 'JSS2', 'JSS3', 'SS1', 'SS2', 'SS3', 'Undergrad', 'Postgrad'].forEach(function(item) { %>
+                <option value="<%= item %>" <%= User.class === item ? 'selected' : '' %>><%= item %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input id="age" type="number" name="age" class="form-control" value="<%= User.age || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" class="form-control">
+              <option value="Male" <%= User.gender === 'Male' ? 'selected' : '' %>>Male</option>
+              <option value="Female" <%= User.gender === 'Female' ? 'selected' : '' %>>Female</option>
+            </select>
+          </div>
+        </div>
+      <% } %>
+      <button class="btn btn-primary btn-block">Save Profile</button>
+    </form>
+  </div>
+</section>

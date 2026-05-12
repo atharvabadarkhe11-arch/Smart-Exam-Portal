@@ -1,0 +1,33 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Course catalog</p>
+    <h1>Available Courses</h1>
+    <p class="muted-text">Browse every course in the portal and open details to register, manage exams, or review enrolled students.</p>
+  </div>
+  <div class="page-actions">
+    <input class="form-control search-control" type="search" data-filter-cards="#course-catalog" placeholder="Search courses">
+    <a class="btn btn-outline-primary" href="/dashboard">Dashboard</a>
+    <% if(User.userType == "admin"){ %>
+      <a class="btn btn-primary" href="/courses/new">Create Course</a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<section class="course-grid" id="course-catalog">
+  <% if(course.length > 0){ %>
+    <% for(var i = 0; i < course.length; i++){ %>
+      <a class="course-card pro-card" href="/courses/<%=course[i]._id %>">
+        <span><%= course[i].courseid %></span>
+        <strong><%= course[i].coursename %></strong>
+        <small>Open course workspace</small>
+      </a>
+    <% } %>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>No courses yet</h2>
+      <p class="muted-text">Create the first course to begin building exams.</p>
+    </div>
+  <% } %>
+</section>

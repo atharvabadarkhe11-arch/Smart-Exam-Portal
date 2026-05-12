@@ -1,0 +1,93 @@
+
+<%- include('./partials/message'); %>
+
+<section class="dashboard-hero">
+  <div>
+    <p class="eyebrow">Admin dashboard</p>
+    <h1>Manage exams with a clearer overview.</h1>
+    <p class="muted-text">Create courses, track registered students, and open course details from one place.</p>
+  </div>
+  <div class="dashboard-actions">
+    <a class="btn btn-primary" href="/courses/new">Create Course</a>
+    <a class="btn btn-outline-primary" href="/courses">View Courses</a>
+    <a class="btn btn-outline-primary" href="/students">Manage Students</a>
+    <a class="btn btn-outline-primary" href="/logs">Activity Logs</a>
+    <a class="btn btn-outline-primary" href="/attendance">Attendance</a>
+    <a class="btn btn-outline-primary" href="/bank">Question Bank</a>
+    <a class="btn btn-outline-primary" href="/docs">Docs</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span>Total Courses</span>
+    <strong><%= course.length %></strong>
+  </div>
+  <div class="stat-card">
+    <span>Registered Students</span>
+    <strong><%= users.length %></strong>
+  </div>
+  <div class="stat-card">
+    <span>Exam Results</span>
+    <strong><%= results.length %></strong>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Available Courses</h2>
+    <a href="/courses/new">Add course</a>
+  </div>
+  <div class="course-grid">
+    <% for(var i = 0; i < course.length; i++){ %>
+      <a class="course-card" href="courses/<%=course[i]._id %>">
+        <span><%= course[i]['courseid'] %></span>
+        <strong><%= course[i]['coursename'] %></strong>
+        <small>View details</small>
+      </a>
+    <%}%>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Registered Students</h2>
+    <input class="form-control search-control" type="search" data-filter-table="#students-table" placeholder="Search students">
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table" id="students-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Class</th>
+          <th>Gender</th>
+          <th>Email</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach((user)=>{%>
+          <tr>
+            <td><%=user.name%></td>
+            <td><%=user.class%></td>
+            <td><%=user.gender%></td>
+            <td><%=user.email%></td>
+            <td><%=user.age || '-'%></td>
+          </tr>
+        <%})%>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Results</h2>
+    <a href="/results">View all results</a>
+  </div>
+  <p class="muted-text">Review submitted exams, scores, and student performance.</p>
+  <a class="btn btn-primary" href="/results/analytics">Open Analytics</a>
+  <a class="btn btn-outline-primary" href="/exports/results">Export Results CSV</a>
+  <a class="btn btn-outline-primary" href="/exports/students">Export Students CSV</a>
+  <a class="btn btn-outline-primary" href="/exports/courses">Export Courses CSV</a>
+</section>

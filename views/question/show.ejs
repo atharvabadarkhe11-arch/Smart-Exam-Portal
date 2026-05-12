@@ -1,0 +1,29 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Question detail</p>
+    <h1>Exam <%= exam.exam_code %></h1>
+    <p class="muted-text"><%= course.coursename %></p>
+  </div>
+  <div class="page-actions">
+    <a href="/exam/<%= course._id %>/<%=exam._id%>" class="btn btn-outline-primary">Back to Exam</a>
+    <a href="/question/<%= course._id %>/<%=exam._id%>/<%=question._id%>/edit" class="btn btn-primary">Edit Question</a>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<section class="section-block">
+  <div class="question-detail">
+    <span class="answer-badge">Question</span>
+    <h2><%=question.question%></h2>
+    <div class="answer-grid">
+      <div><span>A</span><strong><%=question.optionA%></strong></div>
+      <div><span>B</span><strong><%=question.optionB%></strong></div>
+      <div><span>C</span><strong><%=question.optionC%></strong></div>
+    </div>
+    <p class="correct-answer">Correct answer: <strong><%=question.Answer%></strong></p>
+    <form action="/question/<%= course._id %>/<%=exam._id%>/<%=question._id%>?_method=DELETE" method="post">
+      <button class="btn btn-danger">Delete Question</button>
+    </form>
+  </div>
+</section>

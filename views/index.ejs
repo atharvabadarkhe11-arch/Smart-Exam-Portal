@@ -1,0 +1,23 @@
+<section class="auth-page">
+  <div class="auth-card choice-card">
+    <p class="eyebrow">Choose access</p>
+    <h1>Welcome back</h1>
+    <p class="muted-text">Select how you want to enter the examination portal.</p>
+    <%- include('partials/message'); %>
+
+    <div class="choice-grid">
+      <a class="choice-tile" href="/login?usertype=admin">
+        <span class="choice-icon">A</span>
+        <strong>Admin Login</strong>
+        <small>Create courses, exams, and questions.</small>
+      </a>
+      <a class="choice-tile" href="/login?usertype=student">
+        <span class="choice-icon">S</span>
+        <strong>Student Login</strong>
+        <small>Register courses and take available exams.</small>
+      </a>
+    </div>
+
+    <p class="form-note">New student? <a href="/signup">Create your account</a></p>
+  </div>
+</section>

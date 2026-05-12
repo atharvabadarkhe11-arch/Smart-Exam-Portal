@@ -1,0 +1,23 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <a class="back-link" href="/logins">Back to login</a>
+    <p class="eyebrow">Password recovery</p>
+    <h1>Forgot Password</h1>
+    <p class="muted-text">For this local demo, the OTP is shown on the next screen.</p>
+    <%- include('../partials/message'); %>
+    <form action="/password/forgot" method="post">
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-control" type="email" name="email">
+      </div>
+      <div class="form-group">
+        <label>Account Type</label>
+        <select class="form-control" name="userType">
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block">Generate OTP</button>
+    </form>
+  </div>
+</section>

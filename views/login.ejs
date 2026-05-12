@@ -1,0 +1,26 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <a class="back-link" href="/logins">Back to login options</a>
+    <p class="eyebrow"><%= method === 'admin' ? 'Admin access' : 'Student access' %></p>
+    <h1>Sign in</h1>
+    <p class="muted-text">Use your registered email and password to continue.</p>
+    <%- include('partials/message'); %>
+
+    <form class="login-form" role="formlogin" action="/login/<%=method%>" method="post">
+      <div class="form-group">
+        <label for="form-email">Email</label>
+        <input class="form-control" id="form-email" type="email" name="email" placeholder="name@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="form-password">Password</label>
+        <input class="form-control" id="form-password" type="password" name="password" placeholder="Enter password" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Login</button>
+    </form>
+
+    <% if(method === 'student'){ %>
+      <p class="form-note">Need an account? <a href="/signup">Register here</a></p>
+    <% } %>
+    <p class="form-note"><a href="/password/forgot">Forgot password?</a></p>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<section class="auth-page">
+  <div class="auth-card register-card">
+    <a class="back-link" href="/question/<%= course._id %>/<%= exam._id %>/<%= questions._id %>">Back to question</a>
+    <p class="eyebrow">Question editor</p>
+    <h1>Edit Question</h1>
+    <p class="muted-text">Update question text, answer choices, and the correct option.</p>
+    <%- include('../partials/message'); %>
+    <form role="form" action="/question/<%= course._id %>/<%= exam._id %>/<%= questions._id %>/edit?_method=PUT" method="post" class="login-form">
+      <div class="form-group">
+        <label for="form-question">Question</label>
+        <textarea id="form-question" name="question" placeholder="Question" class="form-control textarea-control"><%= questions.question %></textarea>
+      </div>
+      <div class="form-group" style="display: none">
+        <label for="form-exam_code">Question code</label>
+        <input id="form-exam_code" type="text" name="question_code" class="form-control" value="<%=exam.exam_code%>">
+      </div>
+      <div class="form-grid two">
+        <div class="form-group">
+          <label for="form-optionA">Option A</label>
+          <input id="form-optionA" type="text" name="optionA" class="form-control" value="<%=questions.optionA %>">
+        </div>
+        <div class="form-group">
+          <label for="form-optionB">Option B</label>
+          <input id="form-optionB" type="text" name="optionB" class="form-control" value="<%=questions.optionB %>">
+        </div>
+        <div class="form-group">
+          <label for="form-optionC">Option C</label>
+          <input id="form-optionC" type="text" name="optionC" class="form-control" value="<%= questions.optionC %>">
+        </div>
+        <div class="form-group">
+          <label for="imageUrl">Image URL</label>
+          <input id="imageUrl" type="url" name="imageUrl" class="form-control" value="<%= questions.imageUrl || '' %>">
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input id="subject" type="text" name="subject" class="form-control" value="<%= questions.subject || '' %>">
+        </div>
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <input id="topic" type="text" name="topic" class="form-control" value="<%= questions.topic || '' %>">
+        </div>
+        <div class="form-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty" class="form-control">
+            <% ['Easy', 'Medium', 'Hard'].forEach(function(item){ %>
+              <option <%= questions.difficulty === item ? 'selected' : '' %>><%= item %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="form-key">Correct Answer</label>
+          <select id="form-key" name="Answer" class="form-control">
+            <% ['optionA', 'optionB', 'optionC'].forEach(function(item, index){ %>
+              <option value="<%= item %>" <%= questions.Answer === item ? 'selected' : '' %>><%= ['A','B','C'][index] %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Save Question</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Exam workspace</p>
+    <h1>Exam <%= exam.exam_code %></h1>
+    <p class="muted-text"><%= course.coursename %> has <strong><%= exam.questions.length %></strong> question<%= exam.questions.length === 1 ? '' : 's' %> in this exam.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-primary" href="/courses/<%=course._id %>">Back to Course</a>
+    <% if(User.userType == "admin"){ %>
+      <a href="/question/<%= exam._id %>/new" class="btn btn-primary">Add Question</a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<% if(User.userType == "admin"){ %>
+  <section class="action-strip">
+    <a href="/exam/<%= course._id %>/<%= exam._id %>/edit" class="btn btn-outline-primary">Edit Exam</a>
+    <form action="/exam/<%= course._id %>/<%= exam._id %>?_method=DELETE" method="post">
+      <button class="btn btn-danger">Delete Exam</button>
+    </form>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Questions</h2>
+      <a href="/question/<%= exam._id %>/new">Add question</a>
+    </div>
+    <% if(exam.questions.length > 0){ %>
+      <div class="question-list">
+        <% exam.questions.forEach((question,no)=>{ %>
+          <a class="question-row" href="/question/<%= course._id %>/<%= exam._id %>/<%= question._id%>">
+            <span><%= no + 1 %></span>
+            <strong><%= question.question %></strong>
+          </a>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <h2>No questions yet</h2>
+        <p class="muted-text">Add questions to make this exam ready for students.</p>
+      </div>
+    <% } %>
+  </section>
+<% } %>
+
+<% if(User.userType == "student"){ %>
+  <section class="section-block centered-block">
+    <p class="eyebrow">Student exam</p>
+    <h2>Start Exam <%= exam.exam_code %></h2>
+    <p class="muted-text">Read all instructions on the next screen before starting the quiz.</p>
+    <a class="btn btn-primary btn-lg" href="/exam/<%= course._id %>/<%= exam._id %>/exam">Take Exam</a>
+  </section>
+<% } %>

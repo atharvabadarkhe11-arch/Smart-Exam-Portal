@@ -1,0 +1,79 @@
+<%
+  var isRegistered = false;
+  if (User.userType == "student" && user) {
+    isRegistered = course.registered_students.map(function(id) { return String(id); }).includes(String(user._id));
+  }
+%>
+
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Course workspace</p>
+    <h1><%= course.coursename %></h1>
+    <p class="muted-text">Course ID: <strong><%= course.courseid %></strong></p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-primary" href="/courses">All Courses</a>
+    <% if(User.userType == "admin"){ %>
+      <a href="/exam/<%= course._id %>/new" class="btn btn-primary">Create Exam</a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<% if(User.userType == "admin"){ %>
+  <section class="action-strip">
+    <a href="/courses/<%= course._id %>/edit" class="btn btn-outline-primary">Edit Course</a>
+    <a href="/courses/<%= course._id %>/registered_students" class="btn btn-outline-primary">Registered Students</a>
+    <form action="/courses/<%= course._id %>?_method=DELETE" method="post">
+      <button class="btn btn-danger">Delete Course</button>
+    </form>
+  </section>
+
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Exams</h2>
+      <a href="/exam/<%= course._id %>/new">Add exam</a>
+    </div>
+    <div class="course-grid">
+      <% if(course.exams.length > 0){ %>
+        <% course.exams.forEach((exam)=>{ %>
+          <a href="/exam/<%= course._id %>/<%= exam._id %>" class="course-card pro-card">
+            <span>Exam code</span>
+            <strong><%=exam.exam_code %></strong>
+            <small>Manage questions and settings</small>
+          </a>
+        <% }) %>
+      <% } else { %>
+        <div class="empty-state">
+          <h2>No exams yet</h2>
+          <p class="muted-text">Create an exam and start adding questions.</p>
+        </div>
+      <% } %>
+    </div>
+  </section>
+<% } %>
+
+<% if(User.userType == "student"){ %>
+  <section class="section-block centered-block">
+    <% if(isRegistered){ %>
+      <% if(course.exams.length > 0){ %>
+        <% var random = Math.floor(Math.random() * course.exams.length); %>
+        <p class="eyebrow">Registered</p>
+        <h2>You can take this course exam.</h2>
+        <p class="muted-text">Start when you are ready. Read instructions carefully before continuing.</p>
+        <a class="btn btn-primary btn-lg" href="/exam/<%= course._id %>/<%= course.exams[random]._id %>/exam">Take Exam</a>
+      <% } else { %>
+        <h2>No exam available yet</h2>
+        <p class="muted-text">You are registered. Please check back later.</p>
+      <% } %>
+    <% } else { %>
+      <p class="eyebrow">Registration required</p>
+      <h2>Register for this course</h2>
+      <p class="muted-text">After registration, available exams for this course will appear here.</p>
+      <form action="/courses/<%= course._id %>/add" method="post">
+        <button class="btn btn-primary btn-lg">Register Course</button>
+      </form>
+    <% } %>
+  </section>
+<% } %>

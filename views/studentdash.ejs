@@ -1,0 +1,27 @@
+<section class="dashboard-hero">
+  <div>
+    <p class="eyebrow">Student dashboard</p>
+    <h1>Ready for your next exam?</h1>
+    <p class="muted-text">Browse available courses, register, and return to the courses you already joined.</p>
+  </div>
+  <div class="dashboard-actions">
+    <a class="btn btn-primary" href="/courses">Browse Courses</a>
+    <a class="btn btn-outline-primary" href="/courses/registered">My Courses</a>
+    <a class="btn btn-outline-primary" href="/results/my">My Results</a>
+  </div>
+</section>
+
+<section class="quick-grid">
+  <a class="quick-card" href="/courses">
+    <strong>Available Courses</strong>
+    <span>Find open courses and register.</span>
+  </a>
+  <a class="quick-card" href="/courses/registered">
+    <strong>Registered Courses</strong>
+    <span>Continue from your enrolled list.</span>
+  </a>
+  <a class="quick-card" href="/results/my">
+    <strong>Exam Results</strong>
+    <span><%= results.length %> submitted result<%= results.length === 1 ? '' : 's' %>.</span>
+  </a>
+</section>

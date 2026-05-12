@@ -1,0 +1,66 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Analytics</p>
+    <h1>Performance Dashboard</h1>
+    <p class="muted-text">Pass rates, averages, course performance, and top students.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/results">All Results</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span>Total Results</span>
+    <strong><%= total %></strong>
+  </div>
+  <div class="stat-card">
+    <span>Pass Rate</span>
+    <strong><%= total ? Math.round((passed / total) * 100) : 0 %>%</strong>
+  </div>
+  <div class="stat-card">
+    <span>Average Score</span>
+    <strong><%= average %>%</strong>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Course Performance</h2>
+  </div>
+  <div class="chart-list">
+    <% byCourse.forEach((item)=>{ %>
+      <div class="chart-row">
+        <strong><%= item.name %></strong>
+        <div><span style="width:<%= item.average %>%"></span></div>
+        <small><%= item.average %>% average / <%= item.total %> result<%= item.total === 1 ? '' : 's' %></small>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Top Students</h2>
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% topStudents.forEach((result)=>{ %>
+          <tr>
+            <td><%= result.student ? result.student.name : 'Student removed' %></td>
+            <td><%= result.course ? result.course.coursename : 'Course removed' %></td>
+            <td><%= result.percentage %>%</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

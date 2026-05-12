@@ -1,0 +1,27 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Notifications</p>
+    <h1>Inbox</h1>
+    <p class="muted-text">System messages for exam schedules, submissions, and results.</p>
+  </div>
+  <div class="page-actions"><a class="btn btn-outline-light" href="/dashboard">Dashboard</a></div>
+</section>
+
+<section class="question-list">
+  <% if(notifications.length){ %>
+    <% notifications.forEach((item, index)=>{ %>
+      <div class="question-row review-row <%= item.read ? '' : 'unread-row' %>">
+        <span><%= index + 1 %></span>
+        <div>
+          <strong><%= item.title %></strong>
+          <small><%= item.message %> / <%= item.createdAt.toLocaleString() %></small>
+          <% if(!item.read){ %>
+            <form action="/notifications/<%= item._id %>/read" method="post"><button class="btn btn-sm btn-outline-primary">Mark read</button></form>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state"><h2>No notifications</h2><p class="muted-text">You are all caught up.</p></div>
+  <% } %>
+</section>

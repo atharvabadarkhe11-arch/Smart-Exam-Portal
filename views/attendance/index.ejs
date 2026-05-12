@@ -1,0 +1,41 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Attendance</p>
+    <h1>Exam Attendance</h1>
+    <p class="muted-text">Track started/submitted exams and proctoring-lite events.</p>
+  </div>
+  <div class="page-actions"><a class="btn btn-outline-light" href="/dashboard">Dashboard</a></div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Attendance Records</h2>
+    <input class="form-control search-control" type="search" data-filter-table="#attendance-table" placeholder="Search attendance">
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table" id="attendance-table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Exam</th>
+          <th>Status</th>
+          <th>Suspicious Events</th>
+          <th>Started</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% attendance.forEach((item)=>{ %>
+          <tr>
+            <td><%= item.student ? item.student.name : '-' %></td>
+            <td><%= item.course ? item.course.coursename : '-' %></td>
+            <td><%= item.exam ? item.exam.exam_code : '-' %></td>
+            <td><%= item.status %></td>
+            <td><%= item.suspiciousCount %></td>
+            <td><%= item.startedAt.toLocaleString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

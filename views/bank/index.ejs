@@ -1,0 +1,82 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Question bank</p>
+    <h1>Reusable Questions</h1>
+    <p class="muted-text">Store questions by subject, topic, and difficulty, then attach them to exams.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/dashboard">Dashboard</a>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<section class="section-block">
+  <div class="section-header"><h2>Add Bank Question</h2></div>
+  <form action="/bank" method="post">
+    <div class="form-group">
+      <label>Question</label>
+      <textarea class="form-control textarea-control" name="question"></textarea>
+    </div>
+    <div class="form-grid two">
+      <input class="form-control" name="optionA" placeholder="Option A">
+      <input class="form-control" name="optionB" placeholder="Option B">
+      <input class="form-control" name="optionC" placeholder="Option C">
+      <select class="form-control" name="Answer">
+        <option value="optionA">A</option>
+        <option value="optionB">B</option>
+        <option value="optionC">C</option>
+      </select>
+      <select class="form-control" name="difficulty">
+        <option>Easy</option>
+        <option selected>Medium</option>
+        <option>Hard</option>
+      </select>
+      <input class="form-control" name="subject" placeholder="Subject">
+      <input class="form-control" name="topic" placeholder="Topic">
+      <input class="form-control" name="imageUrl" placeholder="Image URL optional">
+    </div>
+    <br>
+    <button class="btn btn-primary">Save to Bank</button>
+  </form>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Questions</h2>
+    <input class="form-control search-control" type="search" data-filter-table="#bank-table" placeholder="Search question bank">
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table" id="bank-table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Subject</th>
+          <th>Topic</th>
+          <th>Difficulty</th>
+          <th>Attach</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% questions.forEach((question)=>{ %>
+          <tr>
+            <td><%= question.question %></td>
+            <td><%= question.subject || '-' %></td>
+            <td><%= question.topic || '-' %></td>
+            <td><%= question.difficulty %></td>
+            <td>
+              <form action="/bank/<%= question._id %>/attach" method="post" class="inline-form">
+                <select name="examId" class="form-control">
+                  <% exams.forEach((exam)=>{ %>
+                    <option value="<%= exam._id %>">Exam <%= exam.exam_code %></option>
+                  <% }) %>
+                </select>
+                <button class="btn btn-sm btn-primary">Attach</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

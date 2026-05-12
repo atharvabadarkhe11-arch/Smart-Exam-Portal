@@ -1,0 +1,56 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Result report</p>
+    <h1><%= result.percentage %>% Score</h1>
+    <p class="muted-text">
+      <%= result.course ? result.course.coursename : 'Course' %> /
+      Exam <%= result.exam ? result.exam.exam_code : '' %>
+    </p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="<%= User.userType === 'admin' ? '/results' : '/results/my' %>">Back to Results</a>
+    <button class="btn btn-light print-action" type="button">Print / Save PDF</button>
+    <% if(result.passed){ %>
+      <a class="btn btn-primary" href="/results/<%= result._id %>/certificate">Certificate</a>
+    <% } %>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span>Score</span>
+    <strong><%= result.score %>/<%= result.totalQuestions %></strong>
+  </div>
+  <div class="stat-card">
+    <span>Percentage</span>
+    <strong><%= result.percentage %>%</strong>
+  </div>
+  <div class="stat-card">
+    <span>Status</span>
+    <strong><%= result.passed ? 'Passed' : 'Needs Improvement' %></strong>
+  </div>
+  <div class="stat-card">
+    <span>Submitted</span>
+    <strong><%= result.submittedAt.toLocaleDateString() %></strong>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Answer Review</h2>
+  </div>
+  <div class="question-list">
+    <% result.answers.forEach((answer, index)=>{ %>
+      <div class="question-row review-row">
+        <span><%= index + 1 %></span>
+        <div>
+          <strong><%= answer.question ? answer.question.question : 'Question removed' %></strong>
+          <small class="<%= answer.isCorrect ? 'text-success' : 'text-danger' %>">
+            Selected: <%= answer.selectedAnswer || 'No answer' %> |
+            Correct: <%= answer.correctAnswer %>
+          </small>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

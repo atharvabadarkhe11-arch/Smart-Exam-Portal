@@ -1,0 +1,18 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Documentation</p>
+    <h1>Final-Year Documentation Pack</h1>
+    <p class="muted-text">Open project documentation, diagrams, API notes, and testing notes.</p>
+  </div>
+  <div class="page-actions"><a class="btn btn-outline-light" href="/dashboard">Dashboard</a></div>
+</section>
+
+<section class="course-grid">
+  <% ['SRS.md','API.md','ER-DIAGRAM.md','DFD.md','USE-CASE.md','DATABASE-SCHEMA.md','TESTING.md','SYNOPSIS.md','CONCLUSION.md'].forEach(function(file){ %>
+    <a class="course-card pro-card" href="/docs/<%= file %>">
+      <span>Document</span>
+      <strong><%= file %></strong>
+      <small>Open file</small>
+    </a>
+  <% }) %>
+</section>

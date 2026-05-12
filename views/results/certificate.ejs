@@ -1,0 +1,11 @@
+<section class="certificate-sheet">
+  <p class="eyebrow">Smart Exam Portal</p>
+  <h1>Certificate of Achievement</h1>
+  <p>This certifies that</p>
+  <h2><%= result.student ? result.student.name : 'Student' %></h2>
+  <p>has successfully passed</p>
+  <h3><%= result.course ? result.course.coursename : 'Course' %> / Exam <%= result.exam ? result.exam.exam_code : '' %></h3>
+  <div class="certificate-score"><%= result.percentage %>%</div>
+  <p>Submitted on <%= result.submittedAt.toLocaleDateString() %></p>
+  <button class="btn btn-primary print-action" type="button">Print / Save PDF</button>
+</section>

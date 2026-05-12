@@ -1,0 +1,41 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Enrollment</p>
+    <h1><%= course.coursename %> Students</h1>
+    <p class="muted-text"><%= course.registered_students.length %> registered student<%= course.registered_students.length === 1 ? '' : 's' %>.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/courses/<%=course._id %>">Back to Course</a>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Students</h2>
+    <input class="form-control search-control" type="search" data-filter-table="#registered-students-table" placeholder="Search students">
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table" id="registered-students-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Class</th>
+          <th>Gender</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% course.registered_students.forEach((user)=>{ %>
+          <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.class || '-' %></td>
+            <td><%= user.gender || '-' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

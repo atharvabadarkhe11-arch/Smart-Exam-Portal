@@ -1,0 +1,106 @@
+<section class="auth-page">
+  <div class="auth-card register-card">
+    <a class="back-link" href="/courses/<%=course._id %>">Back to course</a>
+    <p class="eyebrow">Exam setup</p>
+    <h1>Create exam for <%= course.coursename %></h1>
+    <p class="muted-text">Set an exam code, instructions, and the total duration students will see.</p>
+    <%- include('../partials/message'); %>
+    <form role="form" action="/exam/<%= course._id %>/new" method="post" class="login-form">
+      <div class="form-group">
+        <label for="form-exam_code">Exam Code</label>
+        <input id="form-exam_code" type="number" name="exam_code" placeholder="Example: 1001" class="form-control" value="<%= typeof exam_code != 'undefined' ? exam_code : '' %>">
+      </div>
+
+      <div class="form-grid two">
+        <div class="form-group">
+          <label for="form-duration_hours">Hours</label>
+          <select id="form-duration_hours" name="duration_hours" class="form-control">
+            <option value="">Select hours</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="form-duration_minutes">Minutes</label>
+          <select id="form-duration_minutes" name="duration_minutes" class="form-control">
+            <option value="">Select minutes</option>
+            <option value="0">0</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid two">
+        <div class="form-group">
+          <label for="startAt">Start Date/Time</label>
+          <input id="startAt" type="datetime-local" name="startAt" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="endAt">End Date/Time</label>
+          <input id="endAt" type="datetime-local" name="endAt" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="passPercentage">Pass Percentage</label>
+          <input id="passPercentage" type="number" name="passPercentage" min="0" max="100" class="form-control" value="40">
+        </div>
+        <div class="form-group">
+          <label for="negativeMarking">Negative Marking</label>
+          <input id="negativeMarking" type="number" name="negativeMarking" min="0" step="0.25" class="form-control" value="0">
+        </div>
+        <div class="form-group">
+          <label for="questionLimit">Random Question Limit</label>
+          <input id="questionLimit" type="number" name="questionLimit" min="0" class="form-control" value="0">
+        </div>
+        <div class="form-group">
+          <label for="easyCount">Easy Questions</label>
+          <input id="easyCount" type="number" name="easyCount" min="0" class="form-control" value="0">
+        </div>
+        <div class="form-group">
+          <label for="mediumCount">Medium Questions</label>
+          <input id="mediumCount" type="number" name="mediumCount" min="0" class="form-control" value="0">
+        </div>
+        <div class="form-group">
+          <label for="hardCount">Hard Questions</label>
+          <input id="hardCount" type="number" name="hardCount" min="0" class="form-control" value="0">
+        </div>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" name="shuffleOptions" checked>
+        <span>Shuffle options for students</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" name="resultPublished" checked>
+        <span>Publish result immediately</span>
+      </label>
+
+      <div class="form-grid two">
+        <div class="form-group">
+          <label for="instruction1">Instruction 1</label>
+          <input id="instruction1" type="text" name="instruction1" placeholder="Read every question carefully" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="instruction2">Instruction 2</label>
+          <input id="instruction2" type="text" name="instruction2" placeholder="Do not refresh the page" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="instruction3">Instruction 3</label>
+          <input id="instruction3" type="text" name="instruction3" placeholder="Choose one answer per question" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="instruction4">Instruction 4</label>
+          <input id="instruction4" type="text" name="instruction4" placeholder="Submit before time ends" class="form-control">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="instruction5">Instruction 5</label>
+        <input id="instruction5" type="text" name="instruction5" placeholder="Stay focused until completion" class="form-control">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Exam</button>
+    </form>
+  </div>
+</section>

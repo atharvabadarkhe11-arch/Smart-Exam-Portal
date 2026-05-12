@@ -1,0 +1,27 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">My performance</p>
+    <h1>My Exam Results</h1>
+    <p class="muted-text">Track every submitted exam and score.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/dashboard">Dashboard</a>
+  </div>
+</section>
+
+<section class="course-grid">
+  <% if(results.length > 0){ %>
+    <% results.forEach((result)=>{ %>
+      <a class="course-card pro-card" href="/results/<%= result._id %>">
+        <span><%= result.course ? result.course.coursename : 'Course' %></span>
+        <strong><%= result.score %>/<%= result.totalQuestions %> - <%= result.percentage %>%</strong>
+        <small>Exam <%= result.exam ? result.exam.exam_code : '' %> submitted <%= result.submittedAt.toLocaleDateString() %></small>
+      </a>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>No results yet</h2>
+      <p class="muted-text">Complete an exam and your score will appear here.</p>
+    </div>
+  <% } %>
+</section>

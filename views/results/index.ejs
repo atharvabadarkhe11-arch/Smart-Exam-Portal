@@ -1,0 +1,44 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Results center</p>
+    <h1>All Exam Results</h1>
+    <p class="muted-text">Review student scores across courses and exams.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/dashboard">Dashboard</a>
+    <a class="btn btn-primary" href="/results/analytics">Analytics</a>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Submitted Results</h2>
+    <input class="form-control search-control" type="search" data-filter-table="#results-table" placeholder="Search results">
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table" id="results-table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Exam</th>
+          <th>Score</th>
+          <th>Submitted</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% results.forEach((result)=>{ %>
+          <tr>
+            <td><%= result.student ? result.student.name : 'Student removed' %></td>
+            <td><%= result.course ? result.course.coursename : 'Course removed' %></td>
+            <td><%= result.exam ? result.exam.exam_code : 'Exam removed' %></td>
+            <td><%= result.score %>/<%= result.totalQuestions %> (<%= result.percentage %>%)</td>
+            <td><%= result.submittedAt.toLocaleString() %></td>
+            <td><a href="/results/<%= result._id %>">View</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

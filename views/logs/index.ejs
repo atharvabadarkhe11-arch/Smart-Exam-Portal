@@ -1,0 +1,39 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">Audit trail</p>
+    <h1>Activity Logs</h1>
+    <p class="muted-text">Recent create, update, delete, and submit actions.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/dashboard">Dashboard</a>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-header">
+    <h2>Recent Activity</h2>
+    <input class="form-control search-control" type="search" data-filter-table="#logs-table" placeholder="Search logs">
+  </div>
+  <div class="table-responsive soft-table">
+    <table class="table" id="logs-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Type</th>
+          <th>Action</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% logs.forEach((log)=>{ %>
+          <tr>
+            <td><%= log.userId || '-' %></td>
+            <td><%= log.userType || '-' %></td>
+            <td><%= log.action %></td>
+            <td><%= log.createdAt.toLocaleString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

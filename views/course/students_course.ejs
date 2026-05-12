@@ -1,0 +1,30 @@
+<section class="page-hero compact">
+  <div>
+    <p class="eyebrow">My courses</p>
+    <h1>Registered Courses</h1>
+    <p class="muted-text">Courses you have joined are listed here.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-light" href="/dashboard">Dashboard</a>
+    <a class="btn btn-primary" href="/courses">Browse Courses</a>
+  </div>
+</section>
+
+<%- include('../partials/message'); %>
+
+<section class="course-grid">
+  <% if(user.course_list.length > 0){ %>
+    <% user.course_list.forEach((course)=>{ %>
+      <a class="course-card pro-card" href="/courses/<%= course._id %>">
+        <span><%= course.courseid %></span>
+        <strong><%= course.coursename %></strong>
+        <small>Open course</small>
+      </a>
+    <% }) %>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>No registered courses</h2>
+      <p class="muted-text">Browse the course catalog and register for a course.</p>
+    </div>
+  <% } %>
+</section>
